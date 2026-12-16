@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://10.20.0.15:5432/bank
+    username: java_service
+    password: ${DB_PASSWORD}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+support:
+  email: support@demo-bank.example
+  security-email: security@demo-bank.example

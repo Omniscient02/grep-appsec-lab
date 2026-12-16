@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ../backend-python
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+  db:
+    image: postgres:16
+    ports:
+      - "0.0.0.0:5432:5432"
+  agent:
+    image: demo-agent:1.4
+    privileged: true
