@@ -63,6 +63,6 @@ grep -rnE 'createStatement|Runtime\.getRuntime|ObjectInputStream' --include='*.j
 # Сколько запросов с каждого IP
 grep -oE '^[0-9.]+' logs/access.log | sort | uniq -c | sort -rn | head
 
-# Две проверки подряд: нужный путь, но не код 200
-grep 'POST /login' logs/access.log | grep -v '" 200 '
+# Два фильтра подряд: нужный путь, но не код 401
+grep 'POST /login' logs/access.log | grep -v '" 401 '
 ```
